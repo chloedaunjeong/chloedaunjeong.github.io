@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI DeliveryGuard | Chloe Daun Jeong</title>
+<meta name="description" content="Project purpose: an in-progress delivery dashboard that shows an AI project sponsor what is off track, who owns the fix, and what decision is needed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../">Chloe Daun Jeong <span>· 정다운</span></a>
+    <nav class="nav" aria-label="Main"><a href="../#work">Work</a><a href="../#ml">ML projects</a><a href="../#building">Building now</a><a href="../#contact">Contact</a></nav>
+  </div>
+</header>
+<main>
+  <div class="case-hero"><div class="wrap">
+    <a class="back" href="../#building">← Building now</a>
+    <h1>AI DeliveryGuard</h1>
+    <p class="lede">A delivery dashboard that lets an AI project sponsor see, in one screen, what is off track, what it affects, who owns the fix and what decision they need to make. It is the business half of a two-part project, and it takes its key technical event from AI Experiment Observatory.</p>
+    <div style="margin-top:20px"><span class="tag wip">In progress · target Jan 2027</span></div>
+  </div></div>
+
+  <div class="wrap case">
+    <article>
+      <h2>The problem it solves</h2>
+      <p>As you might hear it from a project sponsor:</p>
+      <div class="callout"><p>"Every week I get a 30-slide status deck. I still can't tell if we'll launch on time, and risks sit in a spreadsheet with no owner."</p></div>
+      <p>The users are AI project managers, project sponsors, business owners and workstream leads who need a clear answer to one question: are we launching on schedule or not?</p>
+
+      <h2>Why I'm building it</h2>
+      <p>An AI project can have a good model and still stall on delivery: missed milestones, risks with no owner, and decisions made too late. Observatory watches the technical side of an AI system. DeliveryGuard watches the delivery side, organized around the six CPMAI phases, and connects the two so a real technical result changes the business status.</p>
+      <div class="flow"><span>Business understanding</span><i>→</i><span>Data understanding</span><i>→</i><span>Data preparation</span><i>→</i><span>Model development</span><i>→</i><span>Model evaluation</span><i>→</i><span>Operationalization</span></div>
+
+      <h2>What it will include</h2>
+      <ul>
+        <li>A simulated AI project across all six CPMAI phases, with every record clearly labeled as simulated.</li>
+        <li>Records for milestones, budget, risks, issues, owners and decisions, generated and validated by a Python script.</li>
+        <li>Four indicators in Splunk SPL: budget variance (including real Claude API spend from Observatory), milestone delay, open high risks and overdue actions.</li>
+        <li>Written thresholds that turn each indicator green, amber or red.</li>
+        <li>An exceptions panel where each red item shows its owner, impact, next action and the decision needed.</li>
+        <li>The Observatory quality-gate result imported as an event, so a failed model check changes the launch status.</li>
+      </ul>
+
+      <h2>The demo story</h2>
+      <div class="flow"><span>Sponsor's question</span><i>→</i><span>Overview</span><i>→</i><span>Model gate fails</span><i>→</i><span>Launch turns red</span><i>→</i><span>Decision options</span></div>
+      <p>Everything looks on track until the Observatory result arrives: recall falls below the agreed threshold, the Model Evaluation gate fails, and the launch milestone turns red with its owner, impact and next action. The sponsor then sees two options, such as delaying two weeks or launching to a smaller customer segment, with the evidence behind each.</p>
+
+      <p class="scope">Status: in progress, planned build Jan 2027. The code, README and demo video will be linked here when they ship. Known limits: all project data is simulated, so costs and outcomes are not real savings, and the dashboard displays evidence rather than acting as an editing or approval workflow.</p>
+    </article>
+
+    <aside class="facts" aria-label="Project facts">
+      <div><div class="k">Type</div><div class="v">Independent portfolio project</div></div>
+      <div><div class="k">Status</div><div class="v">In progress, target Jan 2027</div></div>
+      <div><div class="k">Stack</div><div class="v">Python, CSV and JSON inputs, Splunk (SPL, Dashboard Studio)</div></div>
+      <div><div class="k">Framework</div><div class="v">PMI CPMAI six phases</div></div>
+      <div><div class="k">Connects to</div><div class="v"><a href="ai-experiment-observatory.html">AI Experiment Observatory</a></div></div>
+    </aside>
+  </div>
+</main>
+<footer class="site-foot"><div class="wrap">© 2026 Chloe Daun Jeong · <a href="../">Back to home</a></div></footer>
+</body>
+</html>
