@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chloe Daun Jeong | Solutions Engineering and AI Delivery</title>
+<meta name="description" content="Enterprise technology professional moving into Solutions Engineering and AI delivery. Seven years with Korean enterprise customers at Splunk (a Cisco company) and an Adobe business development project. Master of IT (AI and Data Science), MBA, CAPM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./">Chloe Daun Jeong <span>· 정다운</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#ml">ML projects</a>
+      <a href="#building">Building now</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="kicker">Solutions Engineering · AI Delivery · Korea and APAC</div>
+      <h1>From customer discovery to working AI solutions</h1>
+      <p class="lede">I spent seven years with Korean enterprise and commercial customers at Splunk (a Cisco company) and on an Adobe business development project, working next to account executives and solutions engineers. I hold a Master of IT in AI and Data Science, an MBA and the CAPM, and I'm now building the hands-on side: monitoring projects that follow an AI system from compute to the user.</p>
+      <div class="actions">
+        <a class="btn primary" href="#work">See my work</a>
+        <a class="btn ghost" href="https://github.com/chloedaunjeong">GitHub</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/chloe-daun-jeong/">LinkedIn</a>
+      </div>
+      <div class="stack" aria-label="AI system layers I am studying">
+        <span class="lab">The stack I'm mapping</span>
+        <span class="layer">Compute</span><span class="arrow">→</span>
+        <span class="layer">Network</span><span class="arrow">→</span>
+        <span class="layer">Platform</span><span class="arrow">→</span>
+        <span class="layer">Data</span><span class="arrow">→</span>
+        <span class="layer">Model</span><span class="arrow">→</span>
+        <span class="layer">API</span><span class="arrow">→</span>
+        <span class="layer">Interface</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Selected work</h2>
+        <p>Customer-facing and delivery work, and a technical explainer I built and published.</p>
+      </div>
+      <div class="grid three">
+        <a class="card" href="work/adobe-university-program.html">
+          <div class="meta-row"><span class="tag">Professional</span><span class="tag plain">2019 – 2022</span></div>
+          <h3>Adobe University Licensing Program, Korea</h3>
+          <p>Requirements discovery with student councils, alignment between universities and Adobe teams, and clean handover to sales and technical teams.</p>
+          <div class="figure-line">~50 universities · ~500K licenses · USD 5M+ business value*</div>
+          <span class="more">Read the case study →</span>
+        </a>
+        <a class="card" href="work/sg-supercars-ai-feasibility.html">
+          <div class="meta-row"><span class="tag">Project</span><span class="tag plain">AI feasibility</span></div>
+          <h3>AI feasibility for a cross-border car business</h3>
+          <p>Mapped the process, tested whether an AI sales and marketing platform was worth building, and recommended a smaller workflow instead.</p>
+          <div class="figure-line">No-Go on the big build · Go on a focused matching alert</div>
+          <span class="more">Read the case study →</span>
+        </a>
+        <a class="card" href="work/ai-demo-to-production.html">
+          <div class="meta-row"><span class="tag built">Built · live</span><span class="tag plain">HTML · CSS · JS</span></div>
+          <h3>From AI Demo to Production</h3>
+          <p>An interactive Korean and English explainer of what a healthcare AI prototype needs before it can run in production, with a project management view.</p>
+          <div class="figure-line">8 architecture stages · bilingual · GitHub Pages</div>
+          <span class="more">Read the case study →</span>
+        </a>
+      </div>
+      <p style="color:var(--muted);font-size:.85rem;margin-top:14px">* Program-level results for the first two years, achieved by the whole Adobe and university team. My part is described in the case study.</p>
+    </div>
+  </section>
+
+  <section class="block" id="ml">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Machine learning projects</h2>
+        <p>Hands-on Python work from my Master of IT and a healthcare AI developer program: data analysis, feature engineering, model tuning and evaluation.</p>
+      </div>
+      <div class="grid">
+        <a class="card" href="work/pregnancy-success-prediction.html">
+          <div class="meta-row"><span class="tag built">Built · team</span><span class="tag plain">Healthcare AI hackathon</span><span class="tag plain">May – Jun 2026</span></div>
+          <h3>Predicting pregnancy success for infertility treatment patients</h3>
+          <p>EDA and medical feature engineering, five model versions, Optuna tuning, an ensemble with rank blending, and a Streamlit prediction assistant.</p>
+          <div class="figure-line">Final ROC-AUC 0.742 · CatBoost + XGBoost (50:50)</div>
+          <span class="more">Read the case study →</span>
+        </a>
+        <a class="card" href="https://github.com/chloedaunjeong/heart-disease-prediction">
+          <div class="meta-row"><span class="tag built">Built</span><span class="tag plain">Python · scikit-learn · SHAP</span></div>
+          <h3>Heart disease prediction</h3>
+          <p>Compared five ensemble models, tuned each with GridSearch and Optuna, and explained the final model with SHAP. Tuning didn't always help: some models scored lower after it, so I compared every stage before choosing.</p>
+          <div class="figure-line">Best: CatBoost + Optuna · ROC-AUC 0.959 · F1 0.917</div>
+          <span class="more">View on GitHub →</span>
+        </a>
+        <a class="card" href="work/intel-image-classification-cnn.html">
+          <div class="meta-row"><span class="tag built">Built</span><span class="tag plain">Python · PyTorch</span></div>
+          <h3>Image classification CNN tuning</h3>
+          <p>Built a simple CNN on six scene classes and compared BatchNorm and Dropout versions using class-level recall and a confusion matrix.</p>
+          <div class="figure-line">Best: 85.33% accuracy (BatchNorm) vs 80.13% baseline</div>
+          <span class="more">Read the case study →</span>
+        </a>
+        <a class="card" href="https://github.com/chloedaunjeong/smoking-status-analysis">
+          <div class="meta-row"><span class="tag built">Built</span><span class="tag plain">Python · Pandas · SciPy stats</span></div>
+          <h3>Smoking status and health indicators</h3>
+          <p>Cleaned about 7,000 health check-up records (IQR outlier removal), then tested hypotheses with t-tests, Mann-Whitney and chi-square. Separated statistical significance from practical effect, and turned the findings into a simple rule-based risk score with health recommendations.</p>
+          <div class="figure-line">Triglycerides: largest gap (p ≈ 4e-98) · Fasting glucose +4.9 in smokers</div>
+          <span class="more">View on GitHub →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="building">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Building now</h2>
+        <p>Two connected monitoring projects. One watches the technical side of an AI system, the other watches the delivery side.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="meta-row"><span class="tag wip">In progress · target Jan 2027</span></div>
+          <h3>AI Experiment Observatory</h3>
+          <p>Tracks ML experiments and a served model across the stack: model quality, compute cost, endpoint latency and Claude API usage, in Splunk dashboards.</p>
+          <div class="figure-line">Python · scikit-learn · MLflow · FastAPI · Splunk HEC</div>
+        </div>
+        <div class="card">
+          <div class="meta-row"><span class="tag wip">In progress · target Jan 2027</span></div>
+          <h3>AI DeliveryGuard</h3>
+          <p>A delivery view for project sponsors: progress, budget, risks and governance evidence, organized by the six CPMAI phases. A failed quality check in Observatory turns the launch milestone red.</p>
+          <div class="figure-line">Splunk SPL dashboards · CPMAI phases · simulated project data</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="experience">
+    <div class="wrap">
+      <div class="sec-head"><h2>Experience</h2></div>
+      <div class="roles">
+        <div class="role">
+          <div class="when">Oct 2022 – Nov 2025</div>
+          <div>
+            <h3>Senior Business Development Representative</h3>
+            <div class="org">Splunk, a Cisco company · Singapore, covering Korea · Enterprise and Commercial</div>
+            <ul>
+              <li>Ran first-stage discovery and qualification with Korean enterprise and commercial accounts across security, observability and data analytics use cases.</li>
+              <li>Worked with account executives, solutions engineers and marketing to explain Splunk and Cisco XDR value.</li>
+              <li>Exceeded annual target in FY2023 (105%) and FY2024 (109.5%). FY2024 Q3 Asia Demand Generation Best Contribution.</li>
+              <li>Coffee Chat campaign: about 30% conversion and about 20 sales-qualified opportunities.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="role">
+          <div class="when">Nov 2018 – Oct 2022</div>
+          <div>
+            <h3>Business Development Representative / Korea BDR Lead</h3>
+            <div class="org">Adobe business development project, employed by Pulley Ascent · Singapore, covering Korea and APAC</div>
+            <ul>
+              <li>Supported the Korean University Licensing Program (case study above).</li>
+              <li>Led about five Korean-market BDRs through onboarding, coaching and knowledge sharing.</li>
+              <li>Contributed to APAC enablement activities reaching more than 100 participants.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Skills, by how I know them</h2>
+        <p>Grouped by evidence, so you know what I've built, what I've worked with in front of customers, and what I'm learning.</p>
+      </div>
+      <div class="levels">
+        <div class="level">
+          <h3>Built with</h3>
+          <div class="chips"><span>Python</span><span>Pandas, NumPy</span><span>scikit-learn</span><span>XGBoost, LightGBM, CatBoost</span><span>Optuna</span><span>SHAP</span><span>Hypothesis testing (SciPy)</span><span>PyTorch</span><span>Streamlit</span><span>Jupyter / Colab</span><span>HTML, CSS, JavaScript</span><span>GitHub Pages</span><span>Notion and Airtable automation</span></div>
+        </div>
+        <div class="level">
+          <h3>Worked with customers on</h3>
+          <div class="chips"><span>Splunk Enterprise</span><span>Splunk Enterprise Security</span><span>Splunk SOAR</span><span>Splunk Observability Cloud</span><span>Cisco XDR</span><span>SIEM, SOAR, XDR</span><span>APM, logs, metrics, traces</span></div>
+        </div>
+        <div class="level">
+          <h3>Learning now</h3>
+          <div class="chips"><span>MLflow</span><span>FastAPI</span><span>Splunk SPL and HEC</span><span>Networking fundamentals</span><span>AWS</span><span>Docker and Linux</span></div>
+        </div>
+        <div class="level">
+          <h3>Ways of working</h3>
+          <div class="chips"><span>Customer discovery</span><span>Requirements and scope</span><span>Stakeholder alignment</span><span>Feasibility and Go/No-Go</span><span>Agile and predictive delivery</span><span>Korean and English</span></div>
+        </div>
+      </div>
+
+      <div class="sec-head" style="margin-top:40px"><h2>Education and certifications</h2></div>
+      <div class="certs">
+        <div class="cert"><b>Master of Information Technology (AI and Data Science) and MBA</b><span>Murdoch University, Australia · conferred Jun 2026</span></div>
+        <div class="cert"><b>CAPM®, Certified Associate in Project Management</b><span>PMI · Oct 2026 · Above Target in all domains</span></div>
+        <div class="cert"><b>PMI-CPMAI™, Certified Professional in Managing AI</b><span>PMI · in progress, exam Dec 2026</span></div>
+        <div class="cert"><b>PMP®</b><span>PMI · exam eligibility approved</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Contact</h2>
+        <p>Open to Solutions Engineering, AI implementation and technical customer roles in Canada, Seoul and Singapore.</p>
+      </div>
+      <div class="contact-grid">
+        <div><div class="k">Email</div><div class="v"><a href="mailto:cdjeong12@gmail.com">cdjeong12@gmail.com</a></div></div>
+        <div><div class="k">LinkedIn</div><div class="v"><a href="https://www.linkedin.com/in/chloe-daun-jeong/">in/chloe-daun-jeong</a></div></div>
+        <div><div class="k">GitHub</div><div class="v"><a href="https://github.com/chloedaunjeong">chloedaunjeong</a></div></div>
+        <div><div class="k">Based in</div><div class="v">Metro Vancouver, Canada</div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">© 2026 Chloe Daun Jeong · Hosted on GitHub Pages.</div>
+</footer>
+</body>
+</html>
