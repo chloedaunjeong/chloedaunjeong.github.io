@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Image Classification CNN Tuning | Chloe Daun Jeong</title>
+<meta name="description" content="Case study: a PyTorch CNN on the Intel Image Classification dataset, comparing BatchNorm and Dropout using class-level recall.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../">Chloe Daun Jeong <span>· 정다운</span></a>
+    <nav class="nav" aria-label="Main"><a href="../#work">Work</a><a href="../#building">Building now</a><a href="../#contact">Contact</a></nav>
+  </div>
+</header>
+<main>
+  <div class="case-hero"><div class="wrap">
+    <a class="back" href="../#work">← All work</a>
+    <h1>Does adding BatchNorm or Dropout make a CNN better?</h1>
+    <p class="lede">A computer vision practice project. I built a simple CNN in PyTorch, found where it was weakest using per-class recall and a confusion matrix, and tested which tuning actually helped.</p>
+    <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
+      <a class="btn primary" href="https://github.com/chloedaunjeong/intel-image-classification-simple-cnn">View the notebook</a>
+    </div>
+  </div></div>
+
+  <div class="wrap case">
+    <article>
+      <h2>Setup</h2>
+      <p>The data is the Intel Image Classification dataset from Kaggle: natural scene photos in six classes (buildings, forest, glacier, mountain, sea and street). I trained four versions of the same simple CNN:</p>
+      <ul>
+        <li><b>v1 Baseline</b>: no tuning, to set a reference.</li>
+        <li><b>v2 BatchNorm</b>: to stabilize training.</li>
+        <li><b>v3 Dropout</b>: to reduce overfitting.</li>
+        <li><b>v4 BatchNorm + Dropout</b>: both together.</li>
+      </ul>
+
+      <h2>Results</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>Version</th><th>Accuracy</th><th>Glacier recall</th><th>Mountain recall</th><th>Buildings recall</th><th>Weakest class</th></tr></thead>
+        <tbody>
+          <tr><td>v1 Baseline</td><td class="num">80.13%</td><td class="num">0.765</td><td class="num">0.751</td><td class="num">0.810</td><td>Mountain</td></tr>
+          <tr class="best"><td><b>v2 BatchNorm</b></td><td class="num"><b>85.33%</b></td><td class="num">0.783</td><td class="num">0.800</td><td class="num">0.737</td><td>Buildings</td></tr>
+          <tr><td>v3 Dropout</td><td class="num">82.07%</td><td class="num">0.772</td><td class="num">0.785</td><td class="num">0.739</td><td>Buildings</td></tr>
+          <tr><td>v4 BN + Dropout</td><td class="num">83.83%</td><td class="num">0.828</td><td class="num">0.771</td><td class="num">0.748</td><td>Buildings</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>What the numbers say</h2>
+      <ul>
+        <li>BatchNorm alone gave the best overall accuracy, up 5.2 points from the baseline, and fixed the baseline's weakest class, mountain.</li>
+        <li>Dropout helped, but less than BatchNorm.</li>
+        <li>Combining both raised glacier recall the most, but overall accuracy fell below BatchNorm alone.</li>
+        <li>Fixing one weak class can move the weakness to another. Buildings became the weakest class once mountain improved.</li>
+      </ul>
+      <div class="callout"><p><b>Takeaway.</b> Tuning isn't a fixed recipe, and adding more techniques doesn't guarantee a better model. Overall accuracy hides class-level trade-offs, which is why I compare per-class recall before choosing a model. That habit carries into my current project, AI Experiment Observatory, which tracks model quality across runs.</p></div>
+
+      <h2>What I practiced</h2>
+      <ul>
+        <li>Building and training a CNN in PyTorch</li>
+        <li>Running a controlled comparison across model versions</li>
+        <li>Reading a confusion matrix and class-level recall to find weaknesses</li>
+      </ul>
+    </article>
+
+    <aside class="facts" aria-label="Project facts">
+      <div><div class="k">Type</div><div class="v">Independent practice project</div></div>
+      <div><div class="k">Built with</div><div class="v">Python, PyTorch, Torchvision, scikit-learn, Matplotlib, Kaggle Notebook</div></div>
+      <div><div class="k">Task</div><div class="v">6-class image classification</div></div>
+      <div><div class="k">Best model</div><div class="v">v2 BatchNorm, 85.33% accuracy</div></div>
+      <div><div class="k">Next</div><div class="v">A healthcare imaging version, such as chest X-ray tuberculosis classification</div></div>
+    </aside>
+  </div>
+</main>
+<footer class="site-foot"><div class="wrap">© 2026 Chloe Daun Jeong · <a href="../">Back to home</a></div></footer>
+</body>
+</html>
