@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RareDxAI: Leading an AI Project | Chloe Daun Jeong</title>
+<meta name="description" content="Case study: project lead on a seven-person rare disease AI team project that stopped after planning, and the two lessons that changed how I run AI projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../">Chloe Daun Jeong <span>· 정다운</span></a>
+    <nav class="nav" aria-label="Main"><a href="../#work">Work</a><a href="../#ml">ML projects</a><a href="../#building">Building now</a><a href="../#contact">Contact</a></nav>
+  </div>
+</header>
+<main>
+  <div class="case-hero"><div class="wrap">
+    <a class="back" href="../#work">← All work</a>
+    <h1>RareDxAI: what I learned leading an AI project that stopped at planning</h1>
+    <p class="lede">I was the AI project manager and project lead for a seven-person team planning a research AI pipeline for rare disease. The project stopped after the planning stage, before the model was built. What I learned from running it changed how I plan AI projects.</p>
+    <div style="margin-top:20px"><span class="tag plain">Team project · stopped after planning</span></div>
+  </div></div>
+
+  <div class="wrap case">
+    <article>
+      <h2>The idea</h2>
+      <p>Diagnosing a rare disease can take years. The plan was a research prototype that reads a patient's clinical note, extracts symptoms, standardizes them as HPO (Human Phenotype Ontology) terms, and suggests the top 3 candidate diseases and top 10 candidate genes for a clinician or researcher to review. It was never meant to diagnose anyone.</p>
+      <div class="flow"><span>Clinical note</span><i>→</i><span>Symptom extraction</span><i>→</i><span>HPO mapping</span><i>→</i><span>Knowledge graph</span><i>→</i><span>Disease top 3, gene top 10</span><i>→</i><span>Explanation for review</span></div>
+
+      <h2>My role</h2>
+      <p>The team brought together clinical phenotype, rare disease research, bioinformatics, biomedical review, AI engineering and backend skills. As project lead, I:</p>
+      <ul>
+        <li>Wrote the project charter, project overview, system architecture overview and data strategy.</li>
+        <li>Defined team roles and the RACI chart, and set up a workspace for each team member.</li>
+        <li>Built the project dashboard: a 15-stage process from problem definition to portfolio, and a sprint delivery checklist with an owner, reviewer, status and dependency for every deliverable.</li>
+        <li>Planned the risk register and the medical AI limitation documents, so safety and scope were designed in from the start.</li>
+        <li>Planned evaluation around ranking metrics (Recall@k, MRR, top-k accuracy) and expert review, not accuracy alone.</li>
+      </ul>
+
+      <h2>Lesson 1: a perfect sequence is not a plan</h2>
+      <p>I planned the work as a careful sequence, where each stage waited for the one before it. On paper it was complete. In practice, everything downstream waited on upstream decisions. When the project stopped, key choices were still marked "to be decided", such as how to extract symptoms, how to weight them, the graph structure and the ground truth, and no model had been built.</p>
+      <p>Later, studying PMI's CPMAI method, I learned the approach I was missing: short iterations, a thin working version early, and Go/No-Go checkpoints. In hindsight, an early data-readiness gate could have forced those decisions sooner, or narrowed the scope to a simple similarity baseline the team could ship first.</p>
+
+      <h2>Lesson 2: assign roles by purpose, not just background</h2>
+      <p>I first assigned roles by each person's background. While running the project, I noticed many teammates wanted to shadow each other's work to learn new skills, not only repeat what they already knew. So I interviewed each person about what they wanted from the project, rebuilt the RACI chart and rebalanced the tasks.</p>
+
+      <div class="callout"><p><b>Takeaway.</b> Understand the purpose first: the purpose of the project, and the purpose of each person on it. I now plan AI work in short, gated iterations, which is how I'm building <a href="ai-experiment-observatory.html">AI Experiment Observatory</a>.</p></div>
+
+      <p class="scope">Status: stopped after the planning stage. No model, demo or results were produced, and none are claimed here. Teammates' names are kept private.</p>
+    </article>
+
+    <aside class="facts" aria-label="Project facts">
+      <div><div class="k">My role</div><div class="v">AI healthcare PM and project lead</div></div>
+      <div><div class="k">When</div><div class="v">Jun – Jul 2026</div></div>
+      <div><div class="k">Team</div><div class="v">7 people: clinical, research, bioinformatics, AI engineering, backend</div></div>
+      <div><div class="k">Planned stack</div><div class="v">HPO ontology, Orphanet data, knowledge graph (PyTorch Geometric), FastAPI, Streamlit</div></div>
+      <div><div class="k">Tools I used</div><div class="v">Notion dashboard, RACI, sprint checklist, risk register</div></div>
+      <div><div class="k">Status</div><div class="v">Stopped after planning</div></div>
+    </aside>
+  </div>
+</main>
+<footer class="site-foot"><div class="wrap">© 2026 Chloe Daun Jeong · <a href="../">Back to home</a></div></footer>
+</body>
+</html>
