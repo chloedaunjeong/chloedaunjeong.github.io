@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pregnancy Success Prediction | Chloe Daun Jeong</title>
+<meta name="description" content="Case study: a healthcare AI hackathon model predicting pregnancy success for infertility treatment patients, with ensemble modeling and a Streamlit prototype.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../">Chloe Daun Jeong <span>· 정다운</span></a>
+    <nav class="nav" aria-label="Main"><a href="../#work">Work</a><a href="../#ml">ML projects</a><a href="../#building">Building now</a><a href="../#contact">Contact</a></nav>
+  </div>
+</header>
+<main>
+  <div class="case-hero"><div class="wrap">
+    <a class="back" href="../#ml">← All ML projects</a>
+    <h1>Predicting pregnancy success for infertility treatment patients</h1>
+    <p class="lede">A healthcare AI hackathon project. Our team built a machine learning model that estimates the chance of pregnancy success from infertility treatment records, then wrapped it in a simple prediction assistant.</p>
+    <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
+      <a class="btn primary" href="https://github.com/chloedaunjeong/pregnancy-success-prediction">View on GitHub</a>
+    </div>
+  </div></div>
+
+  <div class="wrap case">
+    <article>
+      <h2>How we built it</h2>
+      <div class="flow"><span>EDA</span><i>→</i><span>Medical feature engineering</span><i>→</i><span>Preprocessing</span><i>→</i><span>Models V1 – V5</span><i>→</i><span>Optuna tuning</span><i>→</i><span>Ensemble and rank blending</span><i>→</i><span>Streamlit prototype</span></div>
+
+      <h3>Understanding the data</h3>
+      <p>We started by reading the data specification with a medical lens: what each column means, how missing values are structured, and whether the train and test sets follow the same distribution. The target was imbalanced (about 74% unsuccessful and 26% successful), so we judged models on ROC-AUC, F1, precision and recall rather than accuracy.</p>
+      <p>EDA asked clinical questions: does success vary with age, treatment type (IVF and others), past treatment and pregnancy history, infertility cause, embryo, egg and sperm counts, and fresh versus frozen embryos? From that we built combined medical features, such as the number of infertility causes and grouped male and female factors.</p>
+
+      <h3>Five model versions</h3>
+      <p>We iterated through five versions, comparing gradient boosting models (LightGBM, XGBoost and CatBoost) and tuning their hyperparameters with Optuna.</p>
+
+      <h3>Ensembling</h3>
+      <p>We then combined the strongest models. Rank blending averages each model's ranking of patients rather than raw probabilities, which suits ROC-AUC because the metric only cares about ordering.</p>
+
+      <h3>From model to product</h3>
+      <p>The prototype pairs CatBoost V2 and XGBoost V2 in a 50:50 blend, served through a Streamlit prediction assistant so a non-technical user could enter patient details and see a prediction.</p>
+
+      <h2>Result</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>Measure</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Final hackathon ROC-AUC</td><td class="num">0.742</td></tr>
+          <tr><td>Prototype model</td><td>CatBoost V2 + XGBoost V2, 50:50 blend</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="callout"><p><b>What this taught me about AI delivery.</b> A model is only part of the product. Getting from a notebook score to something a clinician could try meant choosing a stable model, wrapping it in an interface, and being clear about its limits. That gap between demo and production is what my current projects focus on.</p></div>
+
+      <p class="scope">Scope: a hackathon prototype for learning purposes. It is not a clinical tool, has not been clinically validated, and should not be used for medical decisions.</p>
+    </article>
+
+    <aside class="facts" aria-label="Project facts">
+      <div><div class="k">Type</div><div class="v">Team project, healthcare AI hackathon</div></div>
+      <div><div class="k">When</div><div class="v">May – Jun 2026</div></div>
+      <div><div class="k">Built with</div><div class="v">Python, Pandas, NumPy, scikit-learn, LightGBM, XGBoost, CatBoost, Optuna, Streamlit</div></div>
+      <div><div class="k">Final ROC-AUC</div><div class="v">0.742</div></div>
+      <div><div class="k">Status</div><div class="v">Completed: ML model and product prototype</div></div>
+      <div><div class="k">Code</div><div class="v"><a href="https://github.com/chloedaunjeong/pregnancy-success-prediction">GitHub notebook</a></div></div>
+    </aside>
+  </div>
+</main>
+<footer class="site-foot"><div class="wrap">© 2026 Chloe Daun Jeong · <a href="../">Back to home</a></div></footer>
+</body>
+</html>
