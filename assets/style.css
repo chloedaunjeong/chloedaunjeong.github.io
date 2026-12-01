@@ -93,6 +93,9 @@ a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .card h3 { font-size: 1.15rem; font-weight: 600; }
 .card p { color: var(--muted); margin: 0; font-size: .95rem; }
 .card .more { margin-top: auto; font-size: .9rem; color: var(--accent); font-weight: 500; }
+.card .links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .9rem; font-weight: 500; }
+.card .links a { text-decoration: none; }
+.card .links a:hover { text-decoration: underline; }
 .meta-row { display: flex; flex-wrap: wrap; gap: 6px; }
 .tag { font-family: var(--mono); font-size: .7rem; letter-spacing: .04em; padding: 3px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
 .tag.built { background: var(--green-soft); color: var(--green); }
