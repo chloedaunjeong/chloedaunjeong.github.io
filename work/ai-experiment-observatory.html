@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Experiment Observatory | Chloe Daun Jeong</title>
+<meta name="description" content="Project purpose: an in-progress monitoring project that shows an ML team which model to ship and what it costs to run, from compute to the dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../">Chloe Daun Jeong <span>· 정다운</span></a>
+    <nav class="nav" aria-label="Main"><a href="../#work">Work</a><a href="../#ml">ML projects</a><a href="../#building">Building now</a><a href="../#contact">Contact</a></nav>
+  </div>
+</header>
+<main>
+  <div class="case-hero"><div class="wrap">
+    <a class="back" href="../#building">← Building now</a>
+    <h1>AI Experiment Observatory</h1>
+    <p class="lede">A monitoring project that lets an ML team see which model to ship, and what it costs to run, in one dashboard instead of scattered notebooks. It is the technical half of a two-part project. Its quality-gate result feeds AI DeliveryGuard, the business half.</p>
+    <div style="margin-top:20px"><span class="tag wip">In progress · target Jan 2027</span></div>
+  </div></div>
+
+  <div class="wrap case">
+    <article>
+      <h2>The problem it solves</h2>
+      <p>As you might hear it in a discovery call with a retail bank's ML team:</p>
+      <div class="callout"><p>"We run dozens of experiments for our call campaign model. Results live in notebooks, nobody can reproduce last month's best run, we have no idea what each run costs in compute, and our Claude API spend is a mystery."</p></div>
+      <p>The users are data scientists, ML engineers and technical leads who need to compare runs, catch mistakes, and justify which model goes to production.</p>
+
+      <h2>Why I'm building it</h2>
+      <p>While studying for the PMI-CPMAI certification, I saw that monitoring matters across the whole AI project, not just the model. An AI system runs on a stack of layers, and a problem in any of them reaches the customer. This project follows one model through every layer and makes each one visible.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Layer</th><th>What it measures</th></tr></thead>
+        <tbody>
+          <tr><td>Compute</td><td>CPU, memory and training time per run</td></tr>
+          <tr><td>Network</td><td>Request latency and payload size at the endpoint</td></tr>
+          <tr><td>Platform and runtime</td><td>MLflow tracking server and the FastAPI service</td></tr>
+          <tr><td>Data</td><td>Dataset hash, version and split policy</td></tr>
+          <tr><td>AI / ML</td><td>Precision, recall, F1 and ROC-AUC per run</td></tr>
+          <tr><td>Application and API</td><td>Endpoint errors and response time, plus Claude API tokens, cost and latency</td></tr>
+          <tr><td>Customer interface</td><td>The Splunk dashboard the ML lead uses</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>What it will include</h2>
+      <ul>
+        <li>A frozen snapshot of the UCI Bank Marketing dataset with a fixed train, validation and test split.</li>
+        <li>At least 12 runs across 3 algorithms, each logged in MLflow with parameters, metrics, duration, CPU and memory.</li>
+        <li>One deliberate data leakage run, and a check that flags it.</li>
+        <li>The chosen model served through FastAPI, with latency and error rate logged.</li>
+        <li>A small wrapper that logs every Claude API call's tokens, estimated cost, latency and purpose.</li>
+        <li>A Splunk dashboard with four views: run comparison, quality vs compute, serving health, and LLM usage and cost.</li>
+        <li>A quality-gate result, such as "recall on the positive class is at least 0.60", sent to AI DeliveryGuard.</li>
+      </ul>
+
+      <h2>The demo story</h2>
+      <div class="flow"><span>Pain</span><i>→</i><span>One run end to end</span><i>→</i><span>Compare runs</span><i>→</i><span>Catch the leakage</span><i>→</i><span>Recommend a model</span></div>
+      <p>The demo shows how a high-accuracy model can still have weak recall on the minority class, how the leakage check catches a result that's too good to be true, and how quality, compute, latency and API cost come together in one recommendation.</p>
+
+      <p class="scope">Status: in progress, planned build Dec 2026 to Jan 2027. The code, README and demo video will be linked here when they ship. Known limits: MLflow records dataset metadata but isn't full data versioning, laptop system metrics include other processes, and API costs are estimates from token counts.</p>
+    </article>
+
+    <aside class="facts" aria-label="Project facts">
+      <div><div class="k">Type</div><div class="v">Independent portfolio project</div></div>
+      <div><div class="k">Status</div><div class="v">In progress, target Jan 2027</div></div>
+      <div><div class="k">Stack</div><div class="v">Python, pandas, scikit-learn, MLflow, FastAPI, Anthropic SDK, Splunk (SPL, Dashboard Studio, HEC)</div></div>
+      <div><div class="k">Data</div><div class="v">UCI Bank Marketing (public)</div></div>
+      <div><div class="k">Connects to</div><div class="v"><a href="ai-deliveryguard.html">AI DeliveryGuard</a></div></div>
+    </aside>
+  </div>
+</main>
+<footer class="site-foot"><div class="wrap">© 2026 Chloe Daun Jeong · <a href="../">Back to home</a></div></footer>
+</body>
+</html>
