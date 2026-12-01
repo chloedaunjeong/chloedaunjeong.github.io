@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smoking Status Analysis | Chloe Daun Jeong</title>
+<meta name="description" content="Case study: hypothesis testing on 7,000 health check-up records to find which health indicators differ between smokers and non-smokers, and by how much.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../">Chloe Daun Jeong <span>· 정다운</span></a>
+    <nav class="nav" aria-label="Main"><a href="../#work">Work</a><a href="../#ml">ML projects</a><a href="../#building">Building now</a><a href="../#contact">Contact</a></nav>
+  </div>
+</header>
+<main>
+  <div class="case-hero"><div class="wrap">
+    <a class="back" href="../#ml">← All ML projects</a>
+    <h1>Which health differences between smokers and non-smokers actually matter?</h1>
+    <p class="lede">A statistical analysis of 7,000 health check-up records. I tested which indicators differ between smokers and non-smokers, separated statistical significance from practical size, and turned the findings into a simple, explainable risk score.</p>
+    <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
+      <a class="btn primary" href="https://github.com/chloedaunjeong/smoking-status-analysis">View on GitHub</a>
+    </div>
+  </div></div>
+
+  <div class="wrap case">
+    <article>
+      <h2>Why it matters</h2>
+      <p>Asking people directly whether they smoke is unreliable, because many under-report. If routine check-up indicators differ in a consistent way, they can help flag likely smokers for prevention-focused health programs.</p>
+
+      <h2>How I did it</h2>
+      <div class="flow"><span>Cleaning</span><i>→</i><span>Feature engineering</span><i>→</i><span>EDA</span><i>→</i><span>Hypotheses</span><i>→</i><span>Statistical tests</span><i>→</i><span>Rule-based score</span></div>
+      <ul>
+        <li><b>Cleaning.</b> Handled missing values by what each variable means (median, mode or group mean), and removed outliers with the IQR rule (206 rows, 2.9%), leaving 6,794 records.</li>
+        <li><b>Feature engineering.</b> Added BMI category and age band columns.</li>
+        <li><b>Exploration.</b> Box plots, histograms and a correlation heatmap across 16 indicators.</li>
+        <li><b>Hypothesis testing.</b> I chose each test to fit the data: t-tests for BMI, fasting glucose and LDL; Mann-Whitney U for triglycerides, which aren't normally distributed; and chi-square for BMI category against smoking status.</li>
+      </ul>
+
+      <h2>Results</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>Indicator</th><th>Result</th><th>Practical meaning</th></tr></thead>
+        <tbody>
+          <tr class="best"><td><b>Triglycerides</b></td><td class="num">Largest gap, p ≈ 3.8e-98</td><td>Strong link with smoking</td></tr>
+          <tr><td>Fasting glucose</td><td class="num">+4.9 in smokers, p &lt; 0.05</td><td>Meaningful metabolic difference</td></tr>
+          <tr><td>BMI</td><td class="num">Significant, ~0.93 apart</td><td>Limited practical effect</td></tr>
+          <tr><td>LDL cholesterol</td><td class="num">Significant, ~2.95 apart</td><td>Statistically real, clinically small</td></tr>
+          <tr><td>BMI category</td><td>Significant (chi-square)</td><td>Smoking share rises with obesity class</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>From analysis to a tool</h2>
+      <p>Using the indicators most linked to smoking (fasting glucose, triglycerides, BMI and hemoglobin), I built a rule-based score that takes one person's check-up values, estimates how likely they are to smoke, and prints matching health recommendations. I chose rules over a model so that every result can be explained.</p>
+
+      <div class="callout"><p><b>Takeaway.</b> A small p-value doesn't mean a large effect. Every difference here was statistically significant, but only some were big enough to matter. Reporting the size alongside the significance is what makes an analysis useful to a decision-maker.</p></div>
+
+      <p class="scope">Limitations: this is an observational analysis, so it shows association, not causation. The rule-based score is an explainable demonstration, not a validated screening tool.</p>
+    </article>
+
+    <aside class="facts" aria-label="Project facts">
+      <div><div class="k">Type</div><div class="v">First mini project, healthcare AI developer program</div></div>
+      <div><div class="k">Built with</div><div class="v">Python, Pandas, NumPy, SciPy, Matplotlib, Seaborn</div></div>
+      <div><div class="k">Data</div><div class="v">7,000 health check-up records, 16 indicators</div></div>
+      <div><div class="k">Methods</div><div class="v">IQR cleaning, t-test, Mann-Whitney U, chi-square, correlation</div></div>
+      <div><div class="k">Code</div><div class="v"><a href="https://github.com/chloedaunjeong/smoking-status-analysis">GitHub notebook</a></div></div>
+    </aside>
+  </div>
+</main>
+<footer class="site-foot"><div class="wrap">© 2026 Chloe Daun Jeong · <a href="../">Back to home</a></div></footer>
+</body>
+</html>
