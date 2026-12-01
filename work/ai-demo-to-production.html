@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>From AI Demo to Production | Chloe Daun Jeong</title>
+<meta name="description" content="Case study: an interactive bilingual explainer of what a healthcare AI prototype needs before it can run in production.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../">Chloe Daun Jeong <span>· 정다운</span></a>
+    <nav class="nav" aria-label="Main"><a href="../#work">Work</a><a href="../#building">Building now</a><a href="../#contact">Contact</a></nav>
+  </div>
+</header>
+<main>
+  <div class="case-hero"><div class="wrap">
+    <a class="back" href="../#work">← All work</a>
+    <h1>From AI Demo to Production</h1>
+    <p class="lede">Building a model was familiar from coursework. What I didn't yet understand was everything around it: APIs, security, privacy, monitoring and who owns what. So I built an interactive Korean and English explainer that walks through it, and shared it with my healthcare AI classmates.</p>
+    <div class="hero actions" style="padding:0;margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
+      <a class="btn primary" href="https://chloedaunjeong.github.io/ai-full-stack-structure/">Open the live site</a>
+      <a class="btn ghost" href="https://github.com/chloedaunjeong/ai-full-stack-structure">View the code</a>
+    </div>
+  </div></div>
+
+  <div class="wrap case">
+    <article>
+      <h2>Two views of the same system</h2>
+      <p>The site starts with the simple demo flow that most people picture:</p>
+      <div class="flow"><span>User</span><i>→</i><span>Frontend</span><i>→</i><span>Backend</span><i>→</i><span>AI model</span><i>→</i><span>Result</span></div>
+      <p>Then it expands into eight areas that a production service needs:</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Area</th><th>What it covers</th></tr></thead>
+        <tbody>
+          <tr><td>User</td><td>Stakeholder needs, access, consent</td></tr>
+          <tr><td>Client device</td><td>Browser, mobile, device environment</td></tr>
+          <tr><td>Frontend</td><td>User interface, input handling</td></tr>
+          <tr><td>Network and web basics</td><td>Connectivity, secure communication</td></tr>
+          <tr><td>Backend</td><td>APIs, business logic, service integration</td></tr>
+          <tr><td>AI model</td><td>Inference, evaluation, versioning</td></tr>
+          <tr><td>Result</td><td>Output presentation, limitations, human review</td></tr>
+          <tr><td>Supporting layers</td><td>Security, monitoring, governance, infrastructure</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>What's on the site</h2>
+      <ul>
+        <li><b>Clickable architecture stages</b> that open the components, technologies and operational concerns for each one.</li>
+        <li><b>A Korean and English toggle</b> for both audiences.</li>
+        <li><b>A project management view</b> that maps each component to delivery responsibilities, dependencies and readiness checks.</li>
+        <li><b>Healthcare context</b>: patient data privacy, clinical review, audit trails and clear limits on what the model should do.</li>
+        <li><b>A summary view</b> of everything needed beyond the prototype.</li>
+      </ul>
+
+      <h2>What I did</h2>
+      <p>I planned, designed and built it on my own: researched AI application architecture and production readiness, defined the audience and learning goals, structured the eight stages, wrote both languages, and built it in HTML, CSS and JavaScript on GitHub Pages.</p>
+
+      <h2>What I learned</h2>
+      <ul>
+        <li>AI delivery is mostly the work around the model: integration, security, privacy, monitoring and ownership.</li>
+        <li>Knowing how components connect makes it much easier to talk with engineers about dependencies.</li>
+        <li>Explaining something clearly to others is the fastest way to find the gaps in your own understanding.</li>
+      </ul>
+
+      <p class="scope">Scope: an educational architecture tool. It doesn't include a deployed model, patient data or clinical validation. The governance and security items are presented as considerations, not as controls running in a live system.</p>
+    </article>
+
+    <aside class="facts" aria-label="Project facts">
+      <div><div class="k">My role</div><div class="v">Designer and developer, independent project</div></div>
+      <div><div class="k">Built with</div><div class="v">HTML, CSS, JavaScript, GitHub Pages</div></div>
+      <div><div class="k">Audience</div><div class="v">Healthcare AI learners and non-technical stakeholders</div></div>
+      <div><div class="k">Languages</div><div class="v">Korean and English</div></div>
+      <div><div class="k">Status</div><div class="v">Completed and live</div></div>
+    </aside>
+  </div>
+</main>
+<footer class="site-foot"><div class="wrap">© 2026 Chloe Daun Jeong · <a href="../">Back to home</a></div></footer>
+</body>
+</html>
