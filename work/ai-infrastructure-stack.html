@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Where AI Actually Runs | Chloe Daun Jeong</title>
+<meta name="description" content="Study notes on the AI infrastructure stack, starting from compute and the network: GPUs, data centers, and how a request travels from a customer to a model and back.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .fig { margin: 18px 0 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .fig svg { display: block; width: 100%; height: auto; }
+  .fig figcaption { font-size: .85rem; color: var(--muted); margin-top: 10px; }
+  .fig text { font-family: var(--body); fill: var(--fg); }
+  .fig .mono { font-family: var(--mono); }
+  .fig .muted { fill: var(--muted); }
+  .fig .box { fill: var(--surface); stroke: var(--line); stroke-width: 1.2; }
+  .fig .hl { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.4; }
+  .fig .line { stroke: var(--muted); stroke-width: 1.4; fill: none; }
+  .fig .acc { stroke: var(--accent); stroke-width: 1.8; fill: none; }
+  .fig .zone { fill: none; stroke: var(--muted); stroke-dasharray: 4 4; stroke-width: 1; }
+  .note { font-size: .9rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../">Chloe Daun Jeong <span>· 정다운</span></a>
+    <nav class="nav" aria-label="Main"><a href="../#work">Work</a><a href="../#writing">Writing</a><a href="../#contact">Contact</a></nav>
+  </div>
+</header>
+<main>
+  <div class="case-hero"><div class="wrap">
+    <a class="back" href="../#writing">← Writing</a>
+    <h1>Where AI actually runs: the stack from the GPU to the customer</h1>
+    <p class="lede">At Splunk, I spent three years talking with Korean enterprise customers about security and observability, which is software that watches networks and infrastructure. When I started studying AI, I wanted to know what sits underneath a chatbot: the servers, the network paths, and who manages each piece. These are my study notes, starting from the bottom.</p>
+  </div></div>
+
+  <div class="wrap case">
+    <article>
+      <h2>The whole stack on one page</h2>
+      <p>I use a simple seven-layer map to keep myself oriented. It's a learning model, not a rule. Real architectures skip layers and take shortcuts. A company calling a hosted model API, for example, never touches the bottom two layers itself.</p>
+
+      <figure class="fig" aria-labelledby="cap1">
+        <svg viewBox="0 0 640 330" role="img" aria-label="Seven layers from compute at the bottom to the customer interface at the top. Compute and network are highlighted.">
+          <g font-size="14">
+            <rect class="box" x="20" y="10"  width="420" height="38" rx="8"/><text x="36" y="34">7 · Customer interface</text><text class="muted mono" x="456" y="34" font-size="12">web app, chat, CRM</text>
+            <rect class="box" x="20" y="54"  width="420" height="38" rx="8"/><text x="36" y="78">6 · Applications and APIs</text><text class="muted mono" x="456" y="78" font-size="12">backend, REST, auth</text>
+            <rect class="box" x="20" y="98"  width="420" height="38" rx="8"/><text x="36" y="122">5 · AI and ML</text><text class="muted mono" x="456" y="122" font-size="12">models, RAG, eval</text>
+            <rect class="box" x="20" y="142" width="420" height="38" rx="8"/><text x="36" y="166">4 · Data</text><text class="muted mono" x="456" y="166" font-size="12">databases, pipelines</text>
+            <rect class="box" x="20" y="186" width="420" height="38" rx="8"/><text x="36" y="210">3 · Platform and runtime</text><text class="muted mono" x="456" y="210" font-size="12">VMs, containers, k8s</text>
+            <rect class="hl"  x="20" y="230" width="420" height="38" rx="8"/><text x="36" y="254" font-weight="600">2 · Network</text><text class="muted mono" x="456" y="254" font-size="12">DNS, VPC, LB, VPN</text>
+            <rect class="hl"  x="20" y="274" width="420" height="38" rx="8"/><text x="36" y="298" font-weight="600">1 · Compute</text><text class="muted mono" x="456" y="298" font-size="12">CPU, GPU, memory</text>
+          </g>
+        </svg>
+        <figcaption id="cap1">The layers I'm mapping. This page covers the two highlighted ones.</figcaption>
+      </figure>
+
+      <h2>Layer 1: compute, or what physically runs a model</h2>
+      <p>Every AI service runs on hardware somewhere, including the cloud ones. "Cloud" changes who owns and operates the hardware, not whether it exists. The physical hierarchy I keep in mind is: data center, then racks, then servers, then the parts inside each server.</p>
+
+      <figure class="fig" aria-labelledby="cap2">
+        <svg viewBox="0 0 640 220" role="img" aria-label="Inside an AI server: CPU, GPUs with their own memory, system RAM, NVMe storage and a network card, all limited by power and cooling.">
+          <g font-size="13">
+            <rect class="zone" x="10" y="10" width="620" height="200" rx="12"/>
+            <text class="muted mono" x="24" y="32" font-size="11">ONE AI SERVER</text>
+            <rect class="box" x="24" y="46" width="130" height="64" rx="8"/><text x="38" y="72" font-weight="600">CPU</text><text class="muted" x="38" y="94" font-size="12">orchestrates work</text>
+            <rect class="box" x="24" y="122" width="130" height="64" rx="8"/><text x="38" y="148" font-weight="600">System RAM</text><text class="muted" x="38" y="170" font-size="12">working data</text>
+            <rect class="hl" x="180" y="46" width="250" height="140" rx="8"/><text x="196" y="72" font-weight="600">GPUs</text><text class="muted" x="196" y="92" font-size="12">thousands of small cores in parallel</text>
+            <rect class="box" x="196" y="106" width="104" height="66" rx="6"/><text x="208" y="134" font-size="12">GPU memory</text><text class="muted" x="208" y="154" font-size="11">holds the model</text>
+            <rect class="box" x="310" y="106" width="104" height="66" rx="6"/><text x="322" y="134" font-size="12">GPU memory</text><text class="muted" x="322" y="154" font-size="11">holds the model</text>
+            <rect class="box" x="456" y="46" width="160" height="64" rx="8"/><text x="470" y="72" font-weight="600">NVMe storage</text><text class="muted" x="470" y="94" font-size="12">model files, data</text>
+            <rect class="hl" x="456" y="122" width="160" height="64" rx="8"/><text x="470" y="148" font-weight="600">Network card</text><text class="muted" x="470" y="170" font-size="12">to other servers</text>
+          </g>
+        </svg>
+        <figcaption id="cap2">A simplified AI server. Power and cooling set the limits on all of it.</figcaption>
+      </figure>
+
+      <h3>Why GPUs</h3>
+      <p>A CPU has a small number of powerful cores that are good at varied, step-by-step work. A GPU has thousands of simpler cores that do the same maths on many numbers at once. Training and running neural networks is mostly that kind of maths, which is why GPUs dominate AI infrastructure.</p>
+      <p>The thing that surprised me most is that GPU memory is often the real constraint, not raw speed. A large language model has to fit in GPU memory to run quickly. If it doesn't fit, the options are a smaller or compressed (quantized) model, or splitting it across several GPUs. Splitting it across GPUs turns the problem into a networking problem.</p>
+
+      <h3>Not every AI workload needs a GPU</h3>
+      <p>Small machine learning models, like the gradient boosting models in my <a href="heart-disease-prediction.html">heart disease project</a>, run fine on a CPU. A company that calls a managed model API doesn't run GPUs at all. I think the useful skill is asking what the workload needs before recommending the biggest hardware.</p>
+
+      <h2>Layer 2: the network, or how a question reaches the model</h2>
+      <p>This is the layer I find most interesting, probably because it's closest to the security and observability conversations I had with customers at Splunk. When someone types a question into an AI assistant, the request crosses a lot of network before any model sees it.</p>
+
+      <figure class="fig" aria-labelledby="cap3">
+        <svg viewBox="0 0 640 250" role="img" aria-label="A request goes from a user's browser through DNS and the internet into a cloud network: a load balancer in a public subnet, an application server in a private subnet, then the model and data services, and the answer returns the same way.">
+          <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>
+          <g font-size="13">
+            <rect class="box" x="10" y="92" width="100" height="56" rx="8"/><text x="22" y="116" font-weight="600">User</text><text class="muted" x="22" y="136" font-size="11">browser, HTTPS</text>
+            <rect class="box" x="132" y="92" width="96" height="56" rx="8"/><text x="144" y="116" font-weight="600">DNS</text><text class="muted" x="144" y="136" font-size="11">name → IP</text>
+            <rect class="zone" x="250" y="20" width="380" height="210" rx="12"/>
+            <text class="muted mono" x="262" y="40" font-size="11">CLOUD NETWORK (VPC)</text>
+            <rect class="zone" x="262" y="52" width="110" height="160" rx="8"/><text class="muted mono" x="270" y="70" font-size="10">PUBLIC SUBNET</text>
+            <rect class="hl" x="272" y="92" width="90" height="56" rx="8"/><text x="282" y="116" font-weight="600">Load</text><text x="282" y="134" font-weight="600">balancer</text>
+            <rect class="zone" x="384" y="52" width="234" height="160" rx="8"/><text class="muted mono" x="392" y="70" font-size="10">PRIVATE SUBNETS</text>
+            <rect class="box" x="394" y="92" width="96" height="56" rx="8"/><text x="404" y="116" font-weight="600">App</text><text class="muted" x="404" y="136" font-size="11">server</text>
+            <rect class="hl" x="510" y="80" width="98" height="40" rx="8"/><text x="520" y="105" font-size="12" font-weight="600">Model (GPU)</text>
+            <rect class="box" x="510" y="132" width="98" height="40" rx="8"/><text x="520" y="157" font-size="12">Data / search</text>
+            <path class="acc" d="M110 120 H130" marker-end="url(#ar)"/>
+            <path class="acc" d="M228 120 H270" marker-end="url(#ar)"/>
+            <path class="acc" d="M362 120 H392" marker-end="url(#ar)"/>
+            <path class="acc" d="M490 112 L508 102" marker-end="url(#ar)"/>
+            <path class="acc" d="M490 128 L508 146" marker-end="url(#ar)"/>
+          </g>
+        </svg>
+        <figcaption id="cap3">A common cloud pattern: only the load balancer faces the internet, and the app, model and data sit in private subnets.</figcaption>
+      </figure>
+
+      <p>The steps, as I understand them:</p>
+      <ol>
+        <li><b>DNS</b> turns the app's name into an IP address. Routing then carries the packets toward that address.</li>
+        <li><b>HTTPS</b> (TLS, usually on port 443) encrypts the connection and proves the server is who it says it is.</li>
+        <li>Inside the cloud, a <b>VPC</b> is the company's own isolated network. Only the <b>load balancer</b> sits in a public subnet. It spreads traffic across app servers and hides them from the internet.</li>
+        <li>The <b>app server</b>, in a private subnet, checks who the user is, fetches relevant documents, and calls the <b>model</b>. Private servers reach the internet only outward, through a NAT gateway or a private endpoint.</li>
+        <li><b>Security groups</b> decide who may talk to whom. The app server, for example, accepts traffic only from the load balancer. Identity permissions (IAM) are a separate control on top of that.</li>
+      </ol>
+
+      <h3>Hybrid is normal</h3>
+      <p>Not everything moves to the cloud. A hospital might keep patient records on-premises and run the AI application in the cloud. The two sides connect through an encrypted site-to-site VPN over the internet, or a dedicated private link such as AWS Direct Connect. Even then, someone still has to own latency, resilience, encryption and where the data is processed.</p>
+
+      <h3>Inside the data center, the network is part of the computer</h3>
+      <p>When a model is too big for one GPU, or training is spread across many servers, the GPUs have to exchange data constantly. At that point the speed and reliability of the network between servers matter almost as much as the GPUs themselves. That's why high-bandwidth, low-latency data center networking is such a big part of AI infrastructure. It's also the area I most want to learn next.</p>
+
+      <h2>What I take from this so far</h2>
+      <div class="callout"><p>Three ideas I keep coming back to. <b>Networking</b> decides how systems find and reach each other. <b>Segmentation and security</b> decide which of them are allowed to. <b>Architecture</b> decides how the whole thing behaves when demand grows or a part fails. An AI model is only as useful as the infrastructure that gets a customer's question to it and back, safely.</p></div>
+      <p class="note">These are study notes, not production guidance. They come from my self-study of the AI stack and of AWS networking, and I'll keep updating them as I go deeper into data center and AI networking. The diagrams are my own simplified sketches.</p>
+    </article>
+
+    <aside class="facts" aria-label="About these notes">
+      <div><div class="k">Type</div><div class="v">Study notes</div></div>
+      <div><div class="k">Covers</div><div class="v">Compute (CPU, GPU, memory) and networking (DNS, HTTPS, VPC, subnets, load balancing, hybrid connectivity)</div></div>
+      <div><div class="k">Part of</div><div class="v">My map of the AI stack, from compute up to the customer interface</div></div>
+      <div><div class="k">Next</div><div class="v">Data center and AI networking, then the platform and data layers</div></div>
+      <div><div class="k">Updated</div><div class="v">December 2026</div></div>
+    </aside>
+  </div>
+</main>
+<footer class="site-foot"><div class="wrap">© 2026 Chloe Daun Jeong · <a href="../">Back to home</a></div></footer>
+</body>
+</html>
