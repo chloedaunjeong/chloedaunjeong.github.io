@@ -22,7 +22,7 @@
     <a class="back" href="../#building">← Building now</a>
     <h1>AI Experiment Observatory</h1>
     <p class="lede">A monitoring project that lets an ML team see which model to ship, and what it costs to run, in one dashboard instead of scattered notebooks. It is the technical half of a two-part project. Its quality-gate result feeds AI DeliveryGuard, the business half.</p>
-    <div style="margin-top:20px"><span class="tag wip">In progress · target Jan 2027</span></div>
+    <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center"><span class="tag wip">In progress · target Dec 2026</span><a class="btn primary" href="https://github.com/chloedaunjeong/ai-experiment-observatory">View the code on GitHub</a></div>
   </div></div>
 
   <div class="wrap case">
@@ -62,12 +62,13 @@
       <div class="flow"><span>Pain</span><i>→</i><span>One run end to end</span><i>→</i><span>Compare runs</span><i>→</i><span>Catch the leakage</span><i>→</i><span>Recommend a model</span></div>
       <p>The demo shows how a high-accuracy model can still have weak recall on the minority class, how the leakage check catches a result that's too good to be true, and how quality, compute, latency and API cost come together in one recommendation.</p>
 
-      <p class="scope">Status: in progress, planned build Dec 2026 to Jan 2027. The code, README and demo video will be linked here when they ship. Known limits: MLflow records dataset metadata but isn't full data versioning, laptop system metrics include other processes, and API costs are estimates from token counts.</p>
+      <p class="scope">Status: in progress since Dec 2, 2026, target Dec 30. The starter code (data snapshot, fixed split, MLflow tracking with CPU and memory, the leakage check) is on <a href="https://github.com/chloedaunjeong/ai-experiment-observatory">GitHub</a>. No results are published yet; they will come from real runs, with the demo video, when the project ships. Known limits: MLflow records dataset metadata but isn't full data versioning, laptop system metrics include other processes, and API costs are estimates from token counts.</p>
     </article>
 
     <aside class="facts" aria-label="Project facts">
       <div><div class="k">Type</div><div class="v">Independent portfolio project</div></div>
-      <div><div class="k">Status</div><div class="v">In progress, target Jan 2027</div></div>
+      <div><div class="k">Status</div><div class="v">In progress, target Dec 2026</div></div>
+      <div><div class="k">Code</div><div class="v"><a href="https://github.com/chloedaunjeong/ai-experiment-observatory">GitHub repo</a></div></div>
       <div><div class="k">Stack</div><div class="v">Python, pandas, scikit-learn, MLflow, FastAPI, Anthropic SDK, Splunk (SPL, Dashboard Studio, HEC)</div></div>
       <div><div class="k">Data</div><div class="v">UCI Bank Marketing (public)</div></div>
       <div><div class="k">Connects to</div><div class="v"><a href="ai-deliveryguard.html">AI DeliveryGuard</a></div></div>
