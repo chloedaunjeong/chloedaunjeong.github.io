@@ -38,7 +38,7 @@
         <thead><tr><th>Layer</th><th>What it measures</th></tr></thead>
         <tbody>
           <tr><td>Compute</td><td>CPU time and usage, memory, training and inference time, model and data size, failed run rate, and estimated cost per run against a budget</td></tr>
-          <tr><td>Network</td><td>Request latency and payload size at the endpoint</td></tr>
+          <tr><td>Network</td><td>Every outbound request split into DNS lookup, TCP connect, TLS handshake, time to first byte and transfer, with p50 and p95, error and timeout rate, and throughput</td></tr>
           <tr><td>Platform and runtime</td><td>MLflow tracking server and the FastAPI service</td></tr>
           <tr><td>Data</td><td>Dataset hash, version and split policy</td></tr>
           <tr><td>AI / ML</td><td>Precision, recall, F1 and ROC-AUC per run, plus an experiment status: baseline, candidates tested, best F1, failed runs, error analysis and model selection</td></tr>
@@ -87,6 +87,25 @@
         <li>Claude API cost per call, from the usage logger</li>
       </ul>
 
+      <h2>Network layer: is the slow part the network, the server or the model?</h2>
+      <p>When an AI call is slow, a customer's first question is where the time went. Every outbound request in the pipeline, such as the dataset download and calls to the Claude API, is split into the hops a network engineer checks. Numbers fill in from real runs on my laptop.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Hop</th><th>What it tells you</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>DNS lookup</td><td>Name resolution, a common and easy-to-miss cause of slowness</td><td>Pending first runs</td></tr>
+          <tr><td>TCP connect</td><td>Round trip to the server, roughly the path latency</td><td>Pending first runs</td></tr>
+          <tr><td>TLS handshake</td><td>Certificate exchange and key setup, one to two more round trips</td><td>Pending first runs</td></tr>
+          <tr><td>Time to first byte</td><td>Server and model work after the request arrives, usually the biggest part for an AI API</td><td>Pending first runs</td></tr>
+          <tr><td>Transfer</td><td>Download time and throughput for the response</td><td>Pending first runs</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li>A probe script sends repeated requests to each endpoint the pipeline depends on and reports p50 and p95 per hop, the error and timeout rate, and the slowest hop.</li>
+        <li>Each request is logged as a JSON event, ready for Splunk. Probe summaries are kept apart from the model experiments so they never change the run counts.</li>
+        <li>Query strings and passwords are removed from logged URLs, because they can hold secrets.</li>
+        <li>Limits: one laptop, one network, one moment. Behind a corporate proxy, TCP and TLS times describe the hop to the proxy.</li>
+      </ul>
+
       <h2>Future work</h2>
       <p>These need real cloud or GPU infrastructure, so they are out of scope for the laptop build:</p>
       <ul>
@@ -94,6 +113,8 @@
         <li>Cloud compute hours and the real bill, compared with the estimates</li>
         <li>Queue time and idle resource time</li>
         <li>Running the same pipeline on AWS, Azure and Google Cloud, and comparing cost and setup</li>
+        <li>Hop-by-hop path monitoring from several locations, in the style of Cisco ThousandEyes, with network events exported to Splunk and Cisco observability tools</li>
+        <li>The network interconnect needs of distributed GPU training</li>
       </ul>
 
       <h2>The demo story</h2>
