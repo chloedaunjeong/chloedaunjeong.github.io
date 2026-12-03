@@ -106,15 +106,16 @@
         <li>Limits: one laptop, one network, one moment. Behind a corporate proxy, TCP and TLS times describe the hop to the proxy.</li>
       </ul>
 
-      <h2>Future work</h2>
-      <p>These need real cloud or GPU infrastructure, so they are out of scope for the laptop build:</p>
+      <h2>Future work and integrations</h2>
+      <p>Not built yet, except where marked. The laptop build covers what one machine can honestly measure. In an enterprise ML team, each layer would connect to the tools that team already runs. First priority: <strong>Cisco ThousandEyes, Splunk, OpenTelemetry, and Amazon SageMaker or Azure ML</strong>, which cover Cisco networking, observability and the major clouds.</p>
       <ul>
-        <li>GPU utilization and GPU memory</li>
-        <li>Cloud compute hours and the real bill, compared with the estimates</li>
-        <li>Queue time and idle resource time</li>
-        <li>Running the same pipeline on AWS, Azure and Google Cloud, and comparing cost and setup</li>
-        <li>Hop-by-hop path monitoring from several locations, in the style of Cisco ThousandEyes, with network events exported to Splunk and Cisco observability tools</li>
-        <li>The network interconnect needs of distributed GPU training</li>
+        <li><strong>Network</strong>: <strong>Cisco ThousandEyes</strong> for hop-by-hop path monitoring from several locations, building on the request timing above; Cisco Nexus Dashboard and Intersight for the data center network and servers behind AI training, including the interconnect needs of distributed GPU training</li>
+        <li><strong>Observability</strong>: <strong>Splunk</strong> (events are already written in a Splunk-ready format; sending them and the dashboard come next), <strong>OpenTelemetry</strong> traces for the serving API and Claude calls, and Prometheus with Grafana or Datadog</li>
+        <li><strong>Experiment tracking</strong>: MLflow (built); the same pipeline on <strong>Amazon SageMaker and Azure ML</strong>, then Google Vertex AI, comparing cost and setup; Weights &amp; Biases or Databricks</li>
+        <li><strong>Compute and orchestration</strong>: Kubernetes with Kubeflow, Ray or Airflow for scheduled and distributed training, with queue time and idle resource time; NVIDIA DCGM for GPU utilization and memory; real cloud compute hours and bills compared with the estimates</li>
+        <li><strong>Data</strong>: Snowflake, BigQuery or S3 / Azure Blob as the data source, with Great Expectations quality checks before each run</li>
+        <li><strong>Model governance</strong>: a model registry (MLflow or SageMaker) with an audit trail, Evidently AI for drift monitoring, and model cards</li>
+        <li><strong>Alerts and reporting</strong>: Slack, Microsoft Teams or Webex alerts when a run fails or recall drops below the gate; Power BI or Tableau for business owners</li>
       </ul>
 
       <h2>The demo story</h2>
