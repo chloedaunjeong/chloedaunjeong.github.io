@@ -37,11 +37,11 @@
       <div class="tbl"><table>
         <thead><tr><th>Layer</th><th>What it measures</th></tr></thead>
         <tbody>
-          <tr><td>Compute</td><td>CPU, memory and training time per run</td></tr>
+          <tr><td>Compute</td><td>CPU time and usage, memory, training and inference time, model and data size, failed run rate, and estimated cost per run against a budget</td></tr>
           <tr><td>Network</td><td>Request latency and payload size at the endpoint</td></tr>
           <tr><td>Platform and runtime</td><td>MLflow tracking server and the FastAPI service</td></tr>
           <tr><td>Data</td><td>Dataset hash, version and split policy</td></tr>
-          <tr><td>AI / ML</td><td>Precision, recall, F1 and ROC-AUC per run</td></tr>
+          <tr><td>AI / ML</td><td>Precision, recall, F1 and ROC-AUC per run, plus an experiment status: baseline, candidates tested, best F1, failed runs, error analysis and model selection</td></tr>
           <tr><td>Application and API</td><td>Endpoint errors and response time, plus Claude API tokens, cost and latency</td></tr>
           <tr><td>Customer interface</td><td>The Splunk dashboard the ML lead uses</td></tr>
         </tbody>
@@ -58,11 +58,49 @@
         <li>A quality-gate result, such as "recall on the positive class is at least 0.60", sent to AI DeliveryGuard.</li>
       </ul>
 
+      <h2>Experiment tracking: the status an ML lead checks first</h2>
+      <p>This is the core of MLOps. One table, generated from the MLflow runs rather than typed by hand, answers "where is this experiment?" It sits at the top of the repo's README and the run comparison. The values below fill in from real runs. Until then they read "pending first runs".</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Item</th><th>How it's computed</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Baseline model</td><td>Logistic regression with default settings has a finished run</td><td>Pending first runs</td></tr>
+          <tr><td>Candidate models</td><td>Planned configurations with a finished run, out of 11</td><td>Pending first runs</td></tr>
+          <tr><td>Best validation F1</td><td>Highest F1 on the validation set, with the leakage run excluded</td><td>Pending first runs</td></tr>
+          <tr><td>Recall on "yes" clients</td><td>Recall for the clients the bank must not miss, from the best-F1 run</td><td>Pending first runs</td></tr>
+          <tr><td>Training runs completed</td><td>Finished runs in MLflow</td><td>Pending first runs</td></tr>
+          <tr><td>Failed runs</td><td>Runs logged as failed, which are kept rather than hidden</td><td>Pending first runs</td></tr>
+          <tr><td>Error analysis</td><td>Done once the error analysis output exists</td><td>Not started</td></tr>
+          <tr><td>Model selection</td><td>Done once the quality-gate result exists</td><td>Pending</td></tr>
+          <tr><td>CPU time and peak memory</td><td>From the compute layer, below</td><td>Pending first runs</td></tr>
+          <tr><td>Estimated budget used</td><td>From the compute layer, below, labeled as an estimate</td><td>Pending first runs</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>Compute utilization monitoring</h2>
+      <p>The project runs on a laptop, so it tracks only what a laptop can honestly measure. The cost of each run is priced as if it ran on an AWS m5.large on-demand instance (USD 0.096 per hour, us-east-1), and every cost figure is labeled as an estimate.</p>
+      <ul>
+        <li>CPU time and CPU usage, plus peak memory, for every run</li>
+        <li>Training time, and inference time on the validation set</li>
+        <li>Failed run rate</li>
+        <li>Estimated cost per run, including the inference test, and the share of the compute budget used</li>
+        <li>Storage: dataset snapshot and saved model size</li>
+        <li>Claude API cost per call, from the usage logger</li>
+      </ul>
+
+      <h2>Future work</h2>
+      <p>These need real cloud or GPU infrastructure, so they are out of scope for the laptop build:</p>
+      <ul>
+        <li>GPU utilization and GPU memory</li>
+        <li>Cloud compute hours and the real bill, compared with the estimates</li>
+        <li>Queue time and idle resource time</li>
+        <li>Running the same pipeline on AWS, Azure and Google Cloud, and comparing cost and setup</li>
+      </ul>
+
       <h2>The demo story</h2>
       <div class="flow"><span>Pain</span><i>→</i><span>One run end to end</span><i>→</i><span>Compare runs</span><i>→</i><span>Catch the leakage</span><i>→</i><span>Recommend a model</span></div>
       <p>The demo shows how a high-accuracy model can still have weak recall on the minority class, how the leakage check catches a result that's too good to be true, and how quality, compute, latency and API cost come together in one recommendation.</p>
 
-      <p class="scope">Status: in progress since Dec 2, 2026, target Dec 30. The starter code (data snapshot, fixed split, MLflow tracking with CPU and memory, the leakage check) is on <a href="https://github.com/chloedaunjeong/ai-experiment-observatory">GitHub</a>. No results are published yet; they will come from real runs, with the demo video, when the project ships. Known limits: MLflow records dataset metadata but isn't full data versioning, laptop system metrics include other processes, and API costs are estimates from token counts.</p>
+      <p class="scope">Status: in progress since Dec 2, 2026, target Dec 30. The starter code (data snapshot, fixed split, MLflow tracking, compute monitoring with estimated cost, the experiment status summary, the leakage check) is on <a href="https://github.com/chloedaunjeong/ai-experiment-observatory">GitHub</a>. No results are published yet; they will come from real runs, with the demo video, when the project ships. Known limits: MLflow records dataset metadata but isn't full data versioning, laptop system metrics include other processes, and API costs are estimates from token counts.</p>
     </article>
 
     <aside class="facts" aria-label="Project facts">
