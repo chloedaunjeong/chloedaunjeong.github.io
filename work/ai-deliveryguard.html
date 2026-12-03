@@ -46,6 +46,18 @@
         <li>The Observatory quality-gate result imported as an event, so a failed model check changes the launch status.</li>
       </ul>
 
+      <h2>Future integrations (enterprise delivery)</h2>
+      <p>Not built yet. The first version reads files. In an enterprise PMO, each kind of record would come from the system teams already use, mapped onto the same fields (owner, status, due date, impact, next action, decision needed), so the indicators would not change. First priority: <strong>Jira, ServiceNow, Splunk and Teams or Webex alerts</strong>, the tools most common in enterprise delivery.</p>
+      <ul>
+        <li><strong>Work tracking</strong> (milestones, issues, actions): <strong>Jira</strong> first, then Azure DevOps, Asana or Smartsheet</li>
+        <li><strong>Budget and financials</strong>: SAP S/4HANA or NetSuite for actual cost; Excel or Google Sheets for smaller teams</li>
+        <li><strong>Risk and incidents</strong>: <strong>ServiceNow</strong></li>
+        <li><strong>Monitoring and alerts</strong>: <strong>Splunk</strong>, plus <strong>Microsoft Teams or Webex</strong> (or Slack) alerts when a model gate fails or the launch turns red</li>
+        <li><strong>Decisions and documents</strong>: Confluence or Notion for the decision log</li>
+        <li><strong>Executive reporting</strong>: Power BI or Tableau</li>
+        <li><strong>AI model gates</strong>: MLflow, read directly as a go-live check from AI Experiment Observatory</li>
+      </ul>
+
       <h2>The demo story</h2>
       <div class="flow"><span>Sponsor's question</span><i>→</i><span>Overview</span><i>→</i><span>Model gate fails</span><i>→</i><span>Launch turns red</span><i>→</i><span>Decision options</span></div>
       <p>Everything looks on track until the Observatory result arrives: recall falls below the agreed threshold, the Model Evaluation gate fails, and the launch milestone turns red with its owner, impact and next action. The sponsor then sees two options, such as delaying two weeks or launching to a smaller customer segment, with the evidence behind each.</p>
