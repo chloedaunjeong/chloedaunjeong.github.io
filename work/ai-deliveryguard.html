@@ -46,6 +46,22 @@
         <li>The Observatory quality-gate result imported as an event, so a failed model check changes the launch status.</li>
       </ul>
 
+      <h2>Thresholds: illustrative rules, not a validated policy</h2>
+      <p>The cutoffs below are prototype rules I chose for a simulated project. They are not taken from a published standard. In a real project the sponsor and PMO would agree them at kickoff.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Indicator</th><th>Green / amber / red</th><th>Why this cutoff</th></tr></thead>
+        <tbody>
+          <tr><td>Budget variance</td><td>≤ 5% / ≤ 10% / above</td><td>Small overruns are normal noise; above 10% the later phases are likely underfunded</td></tr>
+          <tr><td>Milestone delay</td><td>≤ 3 / ≤ 10 days / above</td><td>3 days fits one weekly reporting cycle; more than about two working weeks usually moves dependent milestones</td></tr>
+          <tr><td>Open high risks</td><td>0 / 1–2 / 3 or more</td><td>One or two need watching; three at once puts the plan itself in doubt</td></tr>
+          <tr><td>Overdue actions</td><td>0 / 1–3 / 4 or more</td><td>Four or more suggests owners are not keeping up</td></tr>
+        </tbody>
+      </table></div>
+      <p>A risk counts as high when likelihood × impact is 15 or more. Both are scored 1 to 5, so the score runs to 25, and 15 means at least 3 × 5 (a possible event with severe impact) or 5 × 3 (a near-certain event with major impact).</p>
+
+      <h2>When the model evidence is missing or stale</h2>
+      <p>No evidence is never treated as a pass. Before the Model Evaluation gate is due, a missing result is simply pending. Once it is due, a missing gate result, or one older than 14 days (one sprint), blocks the Model Evaluation milestone and turns the launch red, even if the old result passed. It gets its own reason and next action, "send a fresh gate result", so it can't be mistaken for a model failure.</p>
+
       <h2>Future integrations (enterprise delivery)</h2>
       <p>Not built yet. The first version reads files. In an enterprise PMO, each kind of record would come from the system teams already use, mapped onto the same fields (owner, status, due date, impact, next action, decision needed), so the indicators would not change. First priority: <strong>Jira, ServiceNow, Splunk and Teams or Webex alerts</strong>, the tools most common in enterprise delivery.</p>
       <ul>
@@ -61,6 +77,7 @@
       <h2>The demo story</h2>
       <div class="flow"><span>Sponsor's question</span><i>→</i><span>Overview</span><i>→</i><span>Model gate fails</span><i>→</i><span>Launch turns red</span><i>→</i><span>Decision options</span></div>
       <p>Everything looks on track until the Observatory result arrives: recall falls below the agreed threshold, the Model Evaluation gate fails, and the launch milestone turns red with its owner, impact and next action. The sponsor then sees two options, such as delaying two weeks or launching to a smaller customer segment, with the evidence behind each.</p>
+      <p><em>Screenshots of the sponsor's one-screen overview and exceptions panel, and a short walkthrough, will be added here once the Splunk dashboard is built in January. None exist yet.</em></p>
 
       <p class="scope">Status: in progress, build Jan 2 to 15, 2027. The starter code (simulated records, validation, the four indicators in Python and the Observatory quality-gate link) is on <a href="https://github.com/chloedaunjeong/ai-deliveryguard">GitHub</a>. The Splunk dashboards and demo video come in January. Known limits: all project data is simulated, so costs and outcomes are not real savings, and the dashboard displays evidence rather than acting as an editing or approval workflow.</p>
     </article>
