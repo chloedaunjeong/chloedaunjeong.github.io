@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI Experiment Observatory | Chloe Daun Jeong</title>
-<meta name="description" content="Project purpose: an in-progress monitoring project that shows an ML team which model to ship and what it costs to run, from compute to the dashboard.">
+<meta name="description" content="An in-progress monitoring project that lets an ML team compare models and see their quality, cost, network and API behavior in one place, from compute to the dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600&display=swap">
@@ -21,7 +21,7 @@
   <div class="case-hero"><div class="wrap">
     <a class="back" href="../#building">← Building now</a>
     <h1>AI Experiment Observatory</h1>
-    <p class="lede">A monitoring project that lets an ML team see which model to ship, and what it costs to run, in one dashboard instead of scattered notebooks. It is the technical half of a two-part project. Its quality-gate result feeds AI DeliveryGuard, the business half.</p>
+    <p class="lede">A monitoring project that lets an ML team compare models, and see what each costs to run, in one place instead of scattered notebooks. It gives the evidence for a model choice. It is the technical half of a two-part project. Its quality-gate result feeds AI DeliveryGuard, the business half.</p>
     <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center"><span class="tag wip">In progress · target Dec 2026</span><a class="btn primary" href="https://github.com/chloedaunjeong/ai-experiment-observatory">View the code on GitHub</a></div>
   </div></div>
 
@@ -30,7 +30,44 @@
       <h2>The problem it solves</h2>
       <p>As you might hear it in a discovery call with a retail bank's ML team:</p>
       <div class="callout"><p>"We run dozens of experiments for our call campaign model. Results live in notebooks, nobody can reproduce last month's best run, we have no idea what each run costs in compute, and our Claude API spend is a mystery."</p></div>
-      <p>The users are data scientists, ML engineers and technical leads who need to compare runs, catch mistakes, and justify which model goes to production.</p>
+      <p>The users are data scientists, ML engineers and technical leads who need to compare runs, catch mistakes, and show the evidence behind a model choice.</p>
+      <p><strong>What it does, and what it doesn't.</strong> The Observatory compares models and makes them observable. It does not decide on its own which model ships: that also needs governance, deployment readiness and business approval, which are listed as future work. The business side is covered by <a href="ai-deliveryguard.html">AI DeliveryGuard</a>.</p>
+
+      <h2>Architecture at a glance</h2>
+      <figure class="arch" aria-label="Architecture diagram">
+        <div class="row"><div class="k">Model pipeline</div>
+          <div class="nodes"><span class="n built">UCI dataset</span><span class="to">→</span><span class="n built">Snapshot and fixed split</span><span class="to">→</span><span class="n built">Training runs</span><span class="to">→</span><span class="n built">MLflow tracking and leakage check</span><span class="to">→</span><span class="n wip">Error analysis and quality gate</span></div></div>
+        <div class="down">↓ every run and request logs signals</div>
+        <div class="row"><div class="k">Signals</div>
+          <div class="nodes"><span class="n built">Compute and estimated cost</span><span class="n built">Network timing</span><span class="n plan">Serving API (FastAPI)</span><span class="n plan">Claude API usage</span></div></div>
+        <div class="down">↓ written as events and results</div>
+        <div class="row"><div class="k">Outputs</div>
+          <div><div class="nodes"><span class="n built">JSONL events</span><span class="to">→</span><span class="n plan">Splunk dashboard</span></div><div class="nodes" style="margin-top:6px"><span class="n wip">Quality gate result</span><span class="to">→</span><span class="n plan">AI DeliveryGuard</span></div></div></div>
+        <figcaption class="legend"><span class="n built">Built now</span><span class="n wip">In progress</span><span class="n plan">Planned</span></figcaption>
+      </figure>
+
+      <h2>Status</h2>
+      <div class="glance">
+        <div><span class="tag built">Built now</span><ul>
+          <li>Data snapshot, fixed split and hash check</li>
+          <li>MLflow run tracking, with failed runs kept</li>
+          <li>Leakage check</li>
+          <li>Compute monitoring with estimated cost</li>
+          <li>Experiment status summary</li>
+          <li>Network timing and probe script</li>
+          <li>Splunk-ready events, 14 tests</li></ul></div>
+        <div><span class="tag wip">In progress</span><ul>
+          <li>First real runs on the UCI data: 12+ runs across 3 algorithms</li>
+          <li>Error analysis</li>
+          <li>Quality gate and its threshold</li>
+          <li>Results and demo video</li></ul></div>
+        <div><span class="tag plain">Planned</span><ul>
+          <li>FastAPI serving with latency and errors</li>
+          <li>Claude API usage logger</li>
+          <li>Splunk dashboard: run comparison, quality vs compute, serving health, LLM cost</li>
+          <li>Gate result sent to AI DeliveryGuard (Jan 2027)</li>
+          <li>Integrations under future work</li></ul></div>
+      </div>
 
       <h2>Why I'm building it</h2>
       <p>While studying for the PMI-CPMAI certification, I saw that monitoring matters across the whole AI project, not just the model. An AI system runs on a stack of layers, and a problem in any of them reaches the customer. This project follows one model through every layer and makes each one visible.</p>
@@ -47,17 +84,6 @@
         </tbody>
       </table></div>
 
-      <h2>What it will include</h2>
-      <ul>
-        <li>A frozen snapshot of the UCI Bank Marketing dataset with a fixed train, validation and test split.</li>
-        <li>At least 12 runs across 3 algorithms, each logged in MLflow with parameters, metrics, duration, CPU and memory.</li>
-        <li>One deliberate data leakage run, and a check that flags it.</li>
-        <li>The chosen model served through FastAPI, with latency and error rate logged.</li>
-        <li>A small wrapper that logs every Claude API call's tokens, estimated cost, latency and purpose.</li>
-        <li>A Splunk dashboard with four views: run comparison, quality vs compute, serving health, and LLM usage and cost.</li>
-        <li>A quality-gate result, such as "recall on the positive class is at least 0.60", sent to AI DeliveryGuard.</li>
-      </ul>
-
       <h2>Experiment tracking: the status an ML lead checks first</h2>
       <p>This is the core of MLOps. One table, generated from the MLflow runs rather than typed by hand, answers "where is this experiment?" It sits at the top of the repo's README and the run comparison. The values below fill in from real runs. Until then they read "pending first runs".</p>
       <div class="tbl"><table>
@@ -70,11 +96,20 @@
           <tr><td>Training runs completed</td><td>Finished runs in MLflow</td><td>Pending first runs</td></tr>
           <tr><td>Failed runs</td><td>Runs logged as failed, which are kept rather than hidden</td><td>Pending first runs</td></tr>
           <tr><td>Error analysis</td><td>Done once the error analysis output exists</td><td>Not started</td></tr>
-          <tr><td>Model selection</td><td>Done once the quality-gate result exists</td><td>Pending</td></tr>
+          <tr><td>Model selection</td><td>Done once the quality-gate result names a recommended candidate (a recommendation, not a release decision)</td><td>Pending</td></tr>
           <tr><td>CPU time and peak memory</td><td>From the compute layer, below</td><td>Pending first runs</td></tr>
           <tr><td>Estimated budget used</td><td>From the compute layer, below, labeled as an estimate</td><td>Pending first runs</td></tr>
         </tbody>
       </table></div>
+
+      <h2>Quality gate: why recall, and why 0.60</h2>
+      <p>The gate asks one question before a model moves on: does it find enough of the clients who would say yes?</p>
+      <ul>
+        <li><strong>Why recall, not accuracy.</strong> About 11% of clients in this dataset subscribed. A model that predicts "no" for everyone is about 89% accurate and finds none of them.</li>
+        <li><strong>The business trade-off.</strong> Higher recall means more calls. Each missed "yes" is a lost deposit, and each false alarm is an agent's call spent on someone who says no. So the threshold is set together with the precision the team accepts, meaning how many calls per subscriber it can afford.</li>
+        <li><strong>The 0.60 value is illustrative.</strong> It is a draft starting point, "find at least 6 in 10 likely subscribers", not a tested business number. I'll set it after the first validation runs and record the reasoning in the repo.</li>
+        <li><strong>A pass is evidence, not approval.</strong> It shows the model meets the agreed quality bar. Shipping still needs governance, deployment readiness and business sign-off.</li>
+      </ul>
 
       <h2>Compute utilization monitoring</h2>
       <p>The project runs on a laptop, so it tracks only what a laptop can honestly measure. The cost of each run is priced as if it ran on an AWS m5.large on-demand instance (USD 0.096 per hour, us-east-1), and every cost figure is labeled as an estimate.</p>
@@ -119,8 +154,8 @@
       </ul>
 
       <h2>The demo story</h2>
-      <div class="flow"><span>Pain</span><i>→</i><span>One run end to end</span><i>→</i><span>Compare runs</span><i>→</i><span>Catch the leakage</span><i>→</i><span>Recommend a model</span></div>
-      <p>The demo shows how a high-accuracy model can still have weak recall on the minority class, how the leakage check catches a result that's too good to be true, and how quality, compute, latency and API cost come together in one recommendation.</p>
+      <div class="flow"><span>Pain</span><i>→</i><span>One run end to end</span><i>→</i><span>Compare runs</span><i>→</i><span>Catch the leakage</span><i>→</i><span>Recommend a model, with evidence</span></div>
+      <p>The demo shows how a high-accuracy model can still have weak recall on the minority class, how the leakage check catches a result that's too good to be true, and how quality, compute, latency and API cost come together in one recommendation. The release decision itself sits with governance and business approval, tracked in AI DeliveryGuard.</p>
 
       <p class="scope">Status: in progress since Dec 2, 2026, target Dec 30. The starter code (data snapshot, fixed split, MLflow tracking, compute monitoring with estimated cost, the experiment status summary, the leakage check) is on <a href="https://github.com/chloedaunjeong/ai-experiment-observatory">GitHub</a>. No results are published yet; they will come from real runs, with the demo video, when the project ships. Known limits: MLflow records dataset metadata but isn't full data versioning, laptop system metrics include other processes, and API costs are estimates from token counts.</p>
     </article>

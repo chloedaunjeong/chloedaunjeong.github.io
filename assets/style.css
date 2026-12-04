@@ -161,6 +161,29 @@ tr.best td { background: var(--green-soft); }
 .decision .no b { color: var(--amber); }
 .decision .go b { color: var(--green); }
 
+/* Architecture diagram and status summary (case pages) */
+.arch { margin: 14px 0 22px; padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.arch .row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 6px 12px; align-items: start; }
+.arch .k { font-family: var(--mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-top: 6px; }
+.arch .nodes { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.arch .n { font-size: .82rem; padding: 4px 10px; border-radius: 6px; border: 1px solid transparent; line-height: 1.4; }
+.arch .n.built { background: var(--green-soft); color: var(--green); }
+.arch .n.wip { background: var(--amber-soft); color: var(--amber); }
+.arch .n.plan { border: 1px dashed var(--muted); color: var(--muted); }
+.arch .to { color: var(--muted); font-size: .8rem; }
+.arch .down { color: var(--muted); font-size: .78rem; margin: 8px 0 8px 124px; }
+.arch .legend { display: flex; gap: 8px 14px; flex-wrap: wrap; align-items: center; font-size: .78rem; color: var(--muted); margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); }
+.arch .legend .n { font-size: .74rem; padding: 1px 8px; }
+.glance { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 12px; margin: 12px 0 18px; }
+.glance > div { border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: var(--surface); }
+.glance ul { margin: 10px 0 0; padding-left: 18px; font-size: .88rem; }
+.glance li + li { margin-top: 4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 560px) {
+  .arch .row { grid-template-columns: 1fr; }
+  .arch .down { margin-left: 0; }
+}
+
 @media (max-width: 760px) {
   .case { grid-template-columns: 1fr; gap: 24px; }
   .facts { position: static; order: -1; }
